@@ -1,98 +1,99 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useState } from "react";
+import { View, Text, TextInput, Button, FlatList, StyleSheet, useColorScheme } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function IndexScreen() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState<string[]>([]);
+  const colorScheme = useColorScheme(); // Detecta si está en modo oscuro o claro
 
-export default function HomeScreen() {
+  const addTask = () => {
+    if (task.trim() !== "") {
+      setTasks((prev) => [...prev, task]);
+      setTask("");
+    }
+  };
+
+  const deleteTask = (index: number) => {
+    const newTasks = tasks.filter((_, i) => i !== index);
+    setTasks(newTasks);
+  };
+
+  const isDark = colorScheme === "dark";
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: isDark ? "#121212" : "#f5f5f5" },
+      ]}
+    >
+      <Text style={[styles.title, { color: isDark ? "#fff" : "#000" }]}>
+        📝 Mis Tareas
+      </Text>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <TextInput
+        style={[
+          styles.input,
+          {
+            backgroundColor: isDark ? "#1e1e1e" : "#fff",
+            color: isDark ? "#fff" : "#000",
+            borderColor: isDark ? "#555" : "#ccc",
+          },
+        ]}
+        placeholder="Escribí una tarea..."
+        placeholderTextColor={isDark ? "#aaa" : "#888"}
+        value={task}
+        onChangeText={setTask}
+      />
+
+      <View style={styles.buttonContainer}>
+        <Button title="Agregar tarea" onPress={addTask} />
+      </View>
+
+      {tasks.length === 0 ? (
+        <Text style={[styles.emptyText, { color: isDark ? "#ccc" : "#666" }]}>
+          No hay tareas todavía.
+        </Text>
+      ) : (
+        <FlatList
+          data={tasks}
+          keyExtractor={(item, index) => index.toString()}
+          renderItem={({ item, index }) => (
+            <View
+              style={[
+                styles.taskItem,
+                { backgroundColor: isDark ? "#1e1e1e" : "#fff" },
+              ]}
+            >
+              <Text style={{ color: isDark ? "#fff" : "#000", flex: 1 }}>
+                • {item}
+              </Text>
+              <Button title="🗑️" onPress={() => deleteTask(index)} />
+            </View>
+          )}
+        />
+      )}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: { flex: 1, padding: 20, marginTop: 40 },
+  title: { fontSize: 24, fontWeight: "bold", marginBottom: 15, textAlign: "center" },
+  input: {
+    borderWidth: 1,
+    padding: 10,
+    borderRadius: 8,
+    marginBottom: 10,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  buttonContainer: { marginBottom: 15 },
+  taskItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 10,
+    marginBottom: 5,
+    borderRadius: 8,
+    elevation: 1,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
+  emptyText: { textAlign: "center", marginTop: 20, fontSize: 16 },
 });
