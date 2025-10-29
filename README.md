@@ -1,50 +1,59 @@
-# Welcome to your Expo app 👋
+# 🧠 Mini App de Tareas - React Native con Expo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Esta es una aplicación móvil simple desarrollada con **React Native** y **Expo**, que permite agregar y eliminar tareas.  
+Ideal como proyecto base o práctica inicial para quienes se inician en el desarrollo mobile.
 
-## Get started
+---
 
-1. Install dependencies
+## 🚀 **Características**
 
+- Agregar tareas dinámicamente 📝  
+- Eliminar tareas fácilmente 🗑️  
+- Compatible con **modo claro y oscuro** 🌙☀️  
+- Código limpio y comentado  
+- Proyecto creado con **Expo CLI**
+
+---
+
+## 🧩 **Tecnologías utilizadas**
+
+- [React Native](https://reactnative.dev/)
+- [Expo](https://expo.dev/)
+- [TypeScript](https://www.typescriptlang.org/) (opcional)
+- Componentes nativos de React Native (`View`, `Text`, `FlatList`, `TextInput`, `Button`)
+
+---
+
+## ⚙️ **Instalación y ejecución**
+
+1. **Clonar el repositorio**
    ```bash
-   npm install
-   ```
+   git clone https://github.com/desarrollo13/mini-tareas-react-native.git
+2.** cd proyecto
+   cd mini-tareas-react-native
+3. ** npm install
+4.** npx expo start
+5.**Descargá Expo Go desde Google Play o App Store
+.Escaneá el código QR que aparece en la terminal o en el navegador.
 
-2. Start the app
+¡Listo! 🚀
+Estructura del Proeycto:
+mini-tareas-react-native/
+│
+├── app/
+│   └── index.tsx         # Pantalla principal de la app
+│
+├── package.json
+├── app.json
+├── tsconfig.json
+└── README.md
+🧑‍💻 Autor
 
-   ```bash
-   npx expo start
-   ```
+👋 Cristian Mesa
+Ingeniero en Sistemas de Información | Desarrollador Web y Mobile
+📍 Mendoza, Argentina
 
-In the output, you'll find options to open the app in a
+   
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
